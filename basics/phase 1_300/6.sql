@@ -101,3 +101,10 @@ CREATE TABLE student_classes (
     CONSTRAINT fk_student_classes_class FOREIGN KEY (class_pkid) REFERENCES classes(pkid) ON DELETE CASCADE;
     CONSTRAINT fk_student_classes_student FOREIGN KEY (student_pkid) REFERENCES students(pkid) ON DELETE CASCADE;
 );
+
+CREATE TYPE task_status_enum AS ENUM (
+    'TODO',
+    'IN_PROGRESS',
+    'DONE',
+    'CANCELLED'
+);
