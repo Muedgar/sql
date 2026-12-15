@@ -108,3 +108,37 @@ CREATE TYPE task_status_enum AS ENUM (
     'DONE',
     'CANCELLED'
 );
+
+CREATE TABLE tasks (
+    pkid SERIAL PRIMARY KEY,
+    id UUID UNIQUE NOT NULL DEFAULT gen_random_uuid(),
+    created_by UUID NOT NULL,
+    title VARCHAR(255) NOT NULL,
+    description TEXT,
+    status task_status_enum NOT NULL DEFAULT 'TODO',
+    due_date DATE,
+    created_at TIMESTAMP NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMP NOT NULL DEFAULT NOW(),
+    CONSTRAINT fk_tasks_created_by FOREIGN KEY (created_by) REFERENCES users(id);
+);
+
+CREATE TABLE task_assignees (
+    task_id UUID NOT NULL,
+    user_id UUID NOT NULL,
+    assigned_at TIMESTAMP NOT NULL DEFAULT NOW(),
+    PRIMARY (task_id, user_id),
+    CONSTRAINT fk_task_assignees_task FOREIGN KEY (task_id) REFERENCES tasks(id);
+    CONSTRAINT fk_task_assignees_user FOREIGN KEY (user_id) REFERENCES users(id);
+);
+
+CREATE TABLE tasks_comments (
+    pkid SERIAL PRIMARY KEY,
+    id UUID UNIQUE NOT NULL DEFAULT gen_random_uuid(),
+    task_id UUID NOT NULL,
+    user_id UUID NOT NULL,
+    body TEXT NOT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMP NOT NULL DEFAULT NOW(),
+    CONSTRAINT fk_task_comments_task FOREIGN KEY (task_id) REFERENCES tasks(id) ON DELETE CASCADE;
+    CONSTRAINT fk_task_comments_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE;
+);
