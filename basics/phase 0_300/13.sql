@@ -18,3 +18,19 @@ CREATE TABLE users (
     userType user_type_enum NOT NULL,
     createdAt DATE
 );
+
+SELECT * FROM users WHERE address = 'KIGALI' AND status = 'true';
+
+SELECT firstName, lastName, age FROM users WHERE age BETWEEN 18 AND 35;
+
+SELECT id, firstName, lastName, address FROM users WHERE address IN ('KIGALI', 'NORTH');
+
+SELECT id, email, firstName FROM users WHERE firstName LIKE 'A%';
+
+SELECT id, email FROM users WHERE status != 'true';
+
+SELECT id, firstName, lastName, age FROM users ORDER BY age DESC LIMIT 5;
+
+SELECT address, COUNT(*) AS total_location FROM users GROUP BY address;
+
+SELECT age, COUNT(*) 
